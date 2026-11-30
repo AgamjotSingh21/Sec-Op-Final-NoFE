@@ -264,6 +264,34 @@ The evaluation script calculates the following metrics:
 
 The Brier Score and ECE are calculated against binary correctness, not the probability that a startup will succeed. They measure whether the Judge's reported confidence corresponds to the correctness of its mapped verdict.
 
+### Reasoning and Retrieval Ablations
+
+The ablation runner compares six optional methods on the same held-out cases. It leaves the standard `evaluate_model.py run` benchmark and its output directory unchanged. Start with a small run:
+
+```powershell
+python run_ablations.py --method all --limit 3
+```
+
+Run one method or the complete evaluation set with:
+
+```powershell
+python run_ablations.py --method cove --limit 100
+python run_ablations.py --method all --limit 100
+```
+
+The methods are:
+
+- **CoW:** Runs the debate through retrieval, verification, and synthesis stages, then reports their mean model-assessed confidence as its method score.
+- **CoVe:** Generates verification questions, retrieves evidence for each, checks support, and revises the verdict. Its method score is the share of checks marked supported.
+- **CoD:** Uses concise first-round intermediate arguments and reports a concision score based on their word counts.
+- **ToT:** Generates multiple decision paths, scores them, and produces a verdict from the selected path. Its method score is the highest parsed path score.
+- **Self-Consistency:** Repeats the full debate and reports the share of runs that agree with the majority verdict. Set `--samples` to control repetitions (minimum 2; default 3).
+- **Self-RAG:** Critiques retrieved evidence, retrieves again against the identified gap, and reflects on the final verdict. Its method score is the model-reported evidence relevance when available.
+
+Every method also reports the existing accuracy, per-class and aggregate classification metrics, confidence calibration, and runtime. Method scores describe their individual signals and should not be compared directly across methods as if they were the same measurement. CoW, CoVe, ToT, and Self-RAG scores rely on model judgments; CoD concision and Self-Consistency agreement are operational signals.
+
+Outputs go to `evaluation/ablation_results/`: each method has its own folder containing case-level CSV/JSON results and a summary JSON, and `ablation_comparison.json` contains all method summaries. The runner does not overwrite `evaluation/results/`.
+
 ### 7. Evaluation Outputs
 
 The script saves results under `evaluation/results/`:

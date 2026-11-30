@@ -1,0 +1,663 @@
+{
+  "cow": {
+    "method": "cow",
+    "total_cases": 3,
+    "correct_cases": 2,
+    "accuracy": 0.6667,
+    "average_method_score": 33.6667,
+    "average_runtime_seconds": 894.401,
+    "total_evaluation_runtime_seconds": 2683.207,
+    "per_class": {
+      "GO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 1
+      },
+      "CONDITIONAL GO": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1_score": 0.8,
+        "support": 2
+      },
+      "NO-GO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 0
+      }
+    },
+    "macro_precision": 0.2222,
+    "macro_recall": 0.3333,
+    "macro_f1": 0.2667,
+    "weighted_precision": 0.4444,
+    "weighted_recall": 0.6667,
+    "weighted_f1": 0.5333,
+    "confusion_matrix": {
+      "GO": {
+        "CONDITIONAL GO": 1
+      },
+      "CONDITIONAL GO": {
+        "CONDITIONAL GO": 2
+      },
+      "NO-GO": {}
+    },
+    "brier_score": 0.24,
+    "ece": 0.1333,
+    "calibration_cases": 3,
+    "ece_bins": 10,
+    "calibration_bin_details": [
+      {
+        "range": "0.0-0.1",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.1-0.2",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.2-0.3",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.3-0.4",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.4-0.5",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.5-0.6",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.6-0.7",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.7-0.8",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.8-0.9",
+        "count": 3,
+        "average_confidence": 0.8,
+        "accuracy": 0.6667
+      },
+      {
+        "range": "0.9-1.0",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      }
+    ]
+  },
+  "cove": {
+    "method": "cove",
+    "total_cases": 3,
+    "correct_cases": 2,
+    "accuracy": 0.6667,
+    "average_method_score": 88.8889,
+    "average_runtime_seconds": 536.932,
+    "total_evaluation_runtime_seconds": 1610.799,
+    "per_class": {
+      "GO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 1
+      },
+      "CONDITIONAL GO": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1_score": 0.8,
+        "support": 2
+      },
+      "NO-GO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 0
+      }
+    },
+    "macro_precision": 0.2222,
+    "macro_recall": 0.3333,
+    "macro_f1": 0.2667,
+    "weighted_precision": 0.4444,
+    "weighted_recall": 0.6667,
+    "weighted_f1": 0.5333,
+    "confusion_matrix": {
+      "GO": {
+        "CONDITIONAL GO": 1
+      },
+      "CONDITIONAL GO": {
+        "CONDITIONAL GO": 2
+      },
+      "NO-GO": {}
+    },
+    "brier_score": 0.1308,
+    "ece": 0.2833,
+    "calibration_cases": 3,
+    "ece_bins": 10,
+    "calibration_bin_details": [
+      {
+        "range": "0.0-0.1",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.1-0.2",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.2-0.3",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.3-0.4",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.4-0.5",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.5-0.6",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.6-0.7",
+        "count": 1,
+        "average_confidence": 0.6,
+        "accuracy": 0.0
+      },
+      {
+        "range": "0.7-0.8",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.8-0.9",
+        "count": 1,
+        "average_confidence": 0.85,
+        "accuracy": 1.0
+      },
+      {
+        "range": "0.9-1.0",
+        "count": 1,
+        "average_confidence": 0.9,
+        "accuracy": 1.0
+      }
+    ]
+  },
+  "cod": {
+    "method": "cod",
+    "total_cases": 3,
+    "correct_cases": 2,
+    "accuracy": 0.6667,
+    "average_method_score": 26.8166,
+    "average_runtime_seconds": 579.595,
+    "total_evaluation_runtime_seconds": 1738.787,
+    "per_class": {
+      "GO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 1
+      },
+      "CONDITIONAL GO": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1_score": 0.8,
+        "support": 2
+      },
+      "NO-GO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 0
+      }
+    },
+    "macro_precision": 0.2222,
+    "macro_recall": 0.3333,
+    "macro_f1": 0.2667,
+    "weighted_precision": 0.4444,
+    "weighted_recall": 0.6667,
+    "weighted_f1": 0.5333,
+    "confusion_matrix": {
+      "GO": {
+        "CONDITIONAL GO": 1
+      },
+      "CONDITIONAL GO": {
+        "CONDITIONAL GO": 2
+      },
+      "NO-GO": {}
+    },
+    "brier_score": 0.2567,
+    "ece": 0.3,
+    "calibration_cases": 3,
+    "ece_bins": 10,
+    "calibration_bin_details": [
+      {
+        "range": "0.0-0.1",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.1-0.2",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.2-0.3",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.3-0.4",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.4-0.5",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.5-0.6",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.6-0.7",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.7-0.8",
+        "count": 1,
+        "average_confidence": 0.7,
+        "accuracy": 1.0
+      },
+      {
+        "range": "0.8-0.9",
+        "count": 2,
+        "average_confidence": 0.8,
+        "accuracy": 0.5
+      },
+      {
+        "range": "0.9-1.0",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      }
+    ]
+  },
+  "tot": {
+    "method": "tot",
+    "total_cases": 3,
+    "correct_cases": 0,
+    "accuracy": 0.0,
+    "average_method_score": 59.6667,
+    "average_runtime_seconds": 808.973,
+    "total_evaluation_runtime_seconds": 2426.922,
+    "per_class": {
+      "GO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 1
+      },
+      "CONDITIONAL GO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 2
+      },
+      "NO-GO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 0
+      }
+    },
+    "macro_precision": 0.0,
+    "macro_recall": 0.0,
+    "macro_f1": 0.0,
+    "weighted_precision": 0.0,
+    "weighted_recall": 0.0,
+    "weighted_f1": 0.0,
+    "confusion_matrix": {
+      "GO": {
+        "NO-GO": 1
+      },
+      "CONDITIONAL GO": {
+        "NO-GO": 2
+      },
+      "NO-GO": {}
+    },
+    "brier_score": 0.81,
+    "ece": 0.9,
+    "calibration_cases": 3,
+    "ece_bins": 10,
+    "calibration_bin_details": [
+      {
+        "range": "0.0-0.1",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.1-0.2",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.2-0.3",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.3-0.4",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.4-0.5",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.5-0.6",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.6-0.7",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.7-0.8",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.8-0.9",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.9-1.0",
+        "count": 3,
+        "average_confidence": 0.9,
+        "accuracy": 0.0
+      }
+    ]
+  },
+  "self_consistency": {
+    "method": "self_consistency",
+    "total_cases": 3,
+    "correct_cases": 2,
+    "accuracy": 0.6667,
+    "average_method_score": 100.0,
+    "average_runtime_seconds": 1252.831,
+    "total_evaluation_runtime_seconds": 3758.498,
+    "per_class": {
+      "GO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 1
+      },
+      "CONDITIONAL GO": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1_score": 0.8,
+        "support": 2
+      },
+      "NO-GO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 0
+      }
+    },
+    "macro_precision": 0.2222,
+    "macro_recall": 0.3333,
+    "macro_f1": 0.2667,
+    "weighted_precision": 0.4444,
+    "weighted_recall": 0.6667,
+    "weighted_f1": 0.5333,
+    "confusion_matrix": {
+      "GO": {
+        "CONDITIONAL GO": 1
+      },
+      "CONDITIONAL GO": {
+        "CONDITIONAL GO": 2
+      },
+      "NO-GO": {}
+    },
+    "brier_score": 0.24,
+    "ece": 0.1333,
+    "calibration_cases": 3,
+    "ece_bins": 10,
+    "calibration_bin_details": [
+      {
+        "range": "0.0-0.1",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.1-0.2",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.2-0.3",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.3-0.4",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.4-0.5",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.5-0.6",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.6-0.7",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.7-0.8",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.8-0.9",
+        "count": 3,
+        "average_confidence": 0.8,
+        "accuracy": 0.6667
+      },
+      {
+        "range": "0.9-1.0",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      }
+    ]
+  },
+  "self_rag": {
+    "method": "self_rag",
+    "total_cases": 3,
+    "correct_cases": 1,
+    "accuracy": 0.3333,
+    "average_method_score": 60.0,
+    "average_runtime_seconds": 584.928,
+    "total_evaluation_runtime_seconds": 1754.787,
+    "per_class": {
+      "GO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 1
+      },
+      "CONDITIONAL GO": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1_score": 0.5,
+        "support": 2
+      },
+      "NO-GO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 0
+      }
+    },
+    "macro_precision": 0.1667,
+    "macro_recall": 0.1667,
+    "macro_f1": 0.1667,
+    "weighted_precision": 0.3333,
+    "weighted_recall": 0.3333,
+    "weighted_f1": 0.3333,
+    "confusion_matrix": {
+      "GO": {
+        "CONDITIONAL GO": 1
+      },
+      "CONDITIONAL GO": {
+        "NO-GO": 1,
+        "CONDITIONAL GO": 1
+      },
+      "NO-GO": {}
+    },
+    "brier_score": 0.2083,
+    "ece": 0.3667,
+    "calibration_cases": 3,
+    "ece_bins": 10,
+    "calibration_bin_details": [
+      {
+        "range": "0.0-0.1",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.1-0.2",
+        "count": 1,
+        "average_confidence": 0.15,
+        "accuracy": 0.0
+      },
+      {
+        "range": "0.2-0.3",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.3-0.4",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.4-0.5",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.5-0.6",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.6-0.7",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      },
+      {
+        "range": "0.7-0.8",
+        "count": 1,
+        "average_confidence": 0.75,
+        "accuracy": 0.0
+      },
+      {
+        "range": "0.8-0.9",
+        "count": 1,
+        "average_confidence": 0.8,
+        "accuracy": 1.0
+      },
+      {
+        "range": "0.9-1.0",
+        "count": 0,
+        "average_confidence": null,
+        "accuracy": null
+      }
+    ]
+  }
+}
