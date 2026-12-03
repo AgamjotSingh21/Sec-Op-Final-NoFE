@@ -315,6 +315,8 @@ html, body {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
   padding: 10px 14px;
   border-radius: 9999px;
   color: #374151;
@@ -347,9 +349,57 @@ html, body {
 }
 
 .chat-item-title {
+  flex: 1;
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.past-chat-delete {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: -4px -7px -4px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #6b7280;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.past-chat-item:hover .past-chat-delete,
+.past-chat-item:focus-within .past-chat-delete {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.past-chat-delete:hover:not(:disabled) {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.past-chat-delete:focus-visible {
+  outline: 2px solid #64748b;
+  outline-offset: 2px;
+}
+
+.past-chat-delete:disabled {
+  cursor: wait;
+}
+
+.chat-delete-error {
+  margin: 0 12px 8px;
+  color: #b91c1c;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 /* ==========================================================================

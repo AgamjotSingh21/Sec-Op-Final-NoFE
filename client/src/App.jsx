@@ -14,6 +14,22 @@ import {
   Lock
 } from 'lucide-react';
 
+function cleanAgentDisplayText(value) {
+  return String(value || '')
+    .replace(/^\s*(?:(?:in the absence of|without|given the lack of|due to lack of|there is no|no) (?:any )?(?:specific )?evidence|i understand your concern about (?:the )?(?:lack|absence|insufficient) of evidence|i (?:do not|don't) have (?:any )?evidence)[^.!?\n]*[.!?]\s*/i, '')
+    .replace(/\*{1,3}|_{1,3}|`{1,3}/g, '')
+    .replace(/^\s{0,3}#{1,6}\s*/gm, '')
+    .trim();
+}
+
+function cleanJudgeNextAction(value) {
+  const action = cleanAgentDisplayText(value);
+  if (!action || action.endsWith('?') || /\b(?:provide|send|share|submit|give) (?:me|us|a revised|more information|a detailed plan|details)\b|\btell me\b|\bmore information is needed\b/i.test(action)) {
+    return 'Run a small, low-cost test of the decision’s biggest risk, then use the results to decide whether to proceed, adjust, or stop.';
+  }
+  return action;
+}
+
 export default function App() {
   const [chats, setChats] = useState([]);
   const [activeChatId, setActiveChatId] = useState(null);
@@ -40,6 +56,8 @@ export default function App() {
   const [authForm, setAuthForm] = useState({ name: '', email: '', password: '' });
   const [authError, setAuthError] = useState('');
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [deletingChatId, setDeletingChatId] = useState(null);
+  const [chatDeleteError, setChatDeleteError] = useState('');
 
   const chatBottomRef = useRef(null);
   const chatIdRef = useRef(null);
@@ -118,6 +136,37 @@ export default function App() {
     chatIdRef.current = id;
     setCurrentChat(null);
     setActiveChatId(id);
+  }
+
+  async function handleDeleteChat(event, chat) {
+    event.stopPropagation();
+    if (isDebating || deletingChatId) return;
+
+    setDeletingChatId(chat.id);
+    setChatDeleteError('');
+    try {
+      const res = await fetch(`/api/chats/${encodeURIComponent(chat.id)}`, {
+        method: 'DELETE',
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || 'Could not delete this chat.');
+      }
+
+      setChats(previous => previous.filter(item => item.id !== chat.id));
+      if (activeChatId === chat.id) {
+        chatLoadRequestRef.current += 1;
+        chatIdRef.current = null;
+        setActiveChatId(null);
+        setCurrentChat(null);
+        setInputText('');
+      }
+    } catch (error) {
+      setChatDeleteError(error.message || 'Could not delete this chat.');
+    } finally {
+      setDeletingChatId(null);
+    }
   }
 
   /* ==========================================================================
@@ -210,7 +259,7 @@ export default function App() {
       if (event === 'status') {
         setActiveAgentStatus({
           agent: 'system',
-          label: 'Llama 3',
+          label: 'AI model',
           message: data.message
         });
         return;
@@ -437,7 +486,7 @@ export default function App() {
   function renderJudgeContent(message) {
     const vd = message.verdictData;
     if (!vd) {
-      return <div className="message-text">{message.text}</div>;
+      return <div className="message-text">{cleanAgentDisplayText(message.text)}</div>;
     }
 
     return (
@@ -459,13 +508,13 @@ export default function App() {
         <div className="judge-item">
           <span className="judge-icon"><Lightbulb size={18} /></span>
           <span className="judge-field-label">Reasoning:</span>
-          <span className="judge-reasoning-val">{vd.reasoning}</span>
+          <span className="judge-reasoning-val">{cleanAgentDisplayText(vd.reasoning)}</span>
         </div>
 
         <div className="judge-item">
           <span className="judge-icon"><CheckSquare size={18} /></span>
           <span className="judge-field-label">Next action:</span>
-          <span className="judge-action-val">{vd.nextAction}</span>
+          <span className="judge-action-val">{cleanJudgeNextAction(vd.nextAction)}</span>
         </div>
       </div>
     );
@@ -529,6 +578,7 @@ export default function App() {
 
           <div className="sidebar-section">
             <div className="sidebar-section-title">Past Chats</div>
+            {chatDeleteError && <div className="chat-delete-error" role="alert">{chatDeleteError}</div>}
             <div className="past-chats-list">
               {!currentUser ? (
                 <div className="past-chats-empty-state">
@@ -556,6 +606,16 @@ export default function App() {
                         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                       </svg>
                       <span className="chat-item-title">{chat.title}</span>
+                      <button
+                        type="button"
+                        className="past-chat-delete"
+                        aria-label={`Delete chat: ${chat.title}`}
+                        title="Delete chat"
+                        disabled={isDebating || deletingChatId === chat.id}
+                        onClick={event => handleDeleteChat(event, chat)}
+                      >
+                        <X size={15} strokeWidth={2.25} />
+                      </button>
                     </div>
                   );
                 })
@@ -637,7 +697,7 @@ export default function App() {
                               <div className={`agent-bubble ${isJudge ? 'judge-card' : ''}`}>
                                 {isJudge ? renderJudgeContent(message) : (
                                   <div className="message-text">
-                                    {message.text.split('\n').map((line, idx) => (
+                                    {cleanAgentDisplayText(message.text).split('\n').filter(line => line.trim()).map((line, idx) => (
                                       <p key={idx}>{line}</p>
                                     ))}
                                   </div>

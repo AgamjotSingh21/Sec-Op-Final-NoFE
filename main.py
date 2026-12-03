@@ -68,7 +68,7 @@ def questioner(state):
 
     print(blind_spots)
 
-    updated_pool = state["pool"] + new_docs
+    updated_pool = list(dict.fromkeys(new_docs + state["pool"]))
 
     return {
         "blind_spots": blind_spots,

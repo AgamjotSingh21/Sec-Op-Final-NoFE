@@ -1,0 +1,11 @@
+[
+  {
+    "id": "user-demo-mayank",
+    "name": "Mayank",
+    "email": "demo@secondopinion.ai",
+    "passwordHash": "d140bbbd9b830c4a4cc8b465963b4ea4f53db85bbd7d3ea54e8391f6471b586ce97b84832c152c625ddba2b438ed13fa32252e0c06942dd2dc79e6e40ee2344d",
+    "salt": "85e098ecf3f6a395cb66411cb5c9fd91",
+    "avatarInitial": "M",
+    "createdAt": "2026-12-03T04:51:41.217Z"
+  }
+]
