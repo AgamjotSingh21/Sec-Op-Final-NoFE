@@ -125,7 +125,7 @@ ollama serve
 ```
 
 ```powershell
-# Terminal 2: install and start the API (port 5002)
+# Terminal 2: install and start the API (port 5001)
 cd server
 npm install
 npm run dev
@@ -140,7 +140,7 @@ npm run dev
 
 Open http://localhost:3000. Sign in with the seeded demo account (`demo@secondopinion.ai` / `password123`) or register an account. In another terminal, run `ollama pull llama3` once if the model is not installed. The server automatically chooses an installed Llama model; set `OLLAMA_MODEL` and optionally `OLLAMA_URL` in the server environment to select a different Ollama model or host. Set `PYTHON_EXECUTABLE` if the API should use a particular Python interpreter, and `CHROMA_DB_PATH` if the database is stored outside `./chroma_db`. The embedding model `all-MiniLM-L6-v2` must be available in the local SentenceTransformers cache. If Ollama or ChromaDB is unavailable, the dashboard displays the connection/retrieval error instead of substituting a canned answer.
 
-The dashboard is independent of the Python CLI setup above. MongoDB is optional; if it is unavailable, the API stores accounts and chats in `server/data/`. The API defaults to port 5002 and Vite proxies `/api` to that port.
+The dashboard is independent of the Python CLI setup above. MongoDB is optional; if it is unavailable, the API stores accounts and chats in `server/data/`. The API defaults to port 5001 and Vite proxies `/api` to that port.
 
 ### Example Question:
 > *Should I start a food delivery startup in Ludhiana?*
