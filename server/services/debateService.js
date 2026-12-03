@@ -1,4 +1,49 @@
 import { ChatStore } from '../db.js';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const execFileAsync = promisify(execFile);
+const serverDir = path.dirname(fileURLToPath(import.meta.url));
+const projectDir = path.resolve(serverDir, '../..');
+const currentDate = new Intl.DateTimeFormat('en-CA').format(new Date());
+
+async function retrieveEvidence(query, limit = 5) {
+  const python = process.env.PYTHON_EXECUTABLE || path.join(projectDir, '.venv', 'Scripts', 'python.exe');
+  const script = path.join(projectDir, 'retrieve_documents.py');
+  const { stdout } = await execFileAsync(python, [script, JSON.stringify({ query, limit })], {
+    cwd: projectDir,
+    windowsHide: true,
+    timeout: 120000,
+    maxBuffer: 2 * 1024 * 1024
+  });
+  const parsed = JSON.parse(stdout);
+  if (!Array.isArray(parsed)) throw new Error(parsed.error || 'Knowledge retrieval failed');
+  return parsed;
+}
+
+function evidenceContext(evidence) {
+  if (!evidence?.length) return 'No sufficiently relevant documents were found. Do not invent document evidence.';
+  return evidence.map((item, index) => `[${index + 1}] Source: ${item.source}\nRelevant content: ${item.text}`).join('\n\n');
+}
+
+async function frameEvidenceForPosition(evidence, question, position, focus = '') {
+  if (!evidence?.length) return 'Analyze the proposal from the user’s stated details and constraints. Do not refer to sources or evidence retrieval.';
+  const system = `You are an evidence analyst preparing notes for the ${position} side of a decision debate as of ${currentDate}. For each useful source, write one short, question-specific implication from this side's perspective. Preserve the source's actual facts, numbers, conditions, and dates, but explain how each bears on the user's exact decision. Treat older or undated material as historical context, never as proof of today's market. Do not copy any source sentence, use quotation marks, add outside facts, or repeat generic background. Drop evidence that does not materially apply. Append its source label in parentheses. Return at most 3 concise bullets. If nothing is specifically relevant, leave that item out.`;
+  const user = `User's exact decision: ${question}\nEvaluation date: ${currentDate}\n${focus ? `Current focus: ${focus}\n` : ''}\nSource evidence (input only; do not echo its wording):\n${evidenceContext(evidence)}`;
+  return callOllama(system, user, 180);
+}
+
+const evidenceInstructions = `Evaluate the proposal as of ${currentDate}. Give 2 or 3 specific points. For each, connect a detail from the user's scenario or a dated source to a practical consequence for this exact decision. Explain the reasoning, do not just state a verdict. Historical examples must be labeled as comparisons with their source and date, never as current facts about the user. Mark scenario-based conclusions as inferences. Never invent current market conditions, statistics, costs, competitors, or outcomes. Never quote source wording. Cite the source label briefly when used. Do not tell the user evidence is absent or mention retrieval; if a key fact is unknown, name the practical check that would resolve it.`;
+const fallbackNextAction = 'Run a small, low-cost test of the decision’s biggest risk, then use the results to decide whether to proceed, adjust, or stop.';
+
+function normalizeNextAction(action) {
+  const clean = (action || '').replace(/\*{1,3}|_{1,3}|`{1,3}/g, '').trim();
+  const asksForInput = !clean || clean.endsWith('?')
+    || /\b(?:provide|send|share|submit|give) (?:me|us|a revised|more information|a detailed plan|details)\b|\btell me\b|\bmore information is needed\b/i.test(clean);
+  return asksForInput ? fallbackNextAction : clean;
+}
 
 function formatCurrentTime() {
   const d = new Date();
@@ -147,7 +192,7 @@ function parseJudgeVerdict(rawText, fallbackVerdict, fallbackConf, fallbackReaso
     nextAction = aMatch[1].trim().replace(/\n+/g, ' ');
   }
 
-  return { verdict, confidence, reasoning, nextAction };
+  return { verdict, confidence, reasoning, nextAction: normalizeNextAction(nextAction) };
 }
 
 // Stream the live debate (supports both initial debates and continuing follow-up questions in the SAME chat!)
@@ -232,8 +277,11 @@ export async function streamDebate(question, user, sendEvent, chatId = null) {
     });
 
     const priorContext = recentDebateContext(activeChat);
-    const forSystem = "You are a passionate startup advocate. The founder is continuing the same decision chat. Defend this follow-up angle with confidence and clear benefits. Keep under 120 words. Stay on this decision.";
-    const forUser = `Original Decision: ${activeChat.question}\n\nPrevious debate:\n${priorContext || '(none yet)'}\n\nFollow-up question: ${cleanQ}`;
+    const evidence = await retrieveEvidence(`${activeChat.question}\n${cleanQ}`, 5);
+    const forEvidence = await frameEvidenceForPosition(evidence, activeChat.question, 'FOR', cleanQ);
+    const againstEvidence = await frameEvidenceForPosition(evidence, activeChat.question, 'AGAINST', cleanQ);
+    const forSystem = `You are a startup advocate. Defend this follow-up with 2 or 3 useful points. For each point, identify the exact detail in the proposal, explain the mechanism that could make it work, and state a condition that must hold. ${evidenceInstructions} Keep under 120 words.`;
+    const forUser = `Original Decision: ${activeChat.question}\nFollow-up question: ${cleanQ}\n\nFOR-specific evidence notes:\n${forEvidence}\n\nPrevious debate:\n${priorContext || '(none yet)'}`;
     const forText = await callOllama(forSystem, forUser, 200);
 
     const msgFor = {
@@ -256,8 +304,8 @@ export async function streamDebate(question, user, sendEvent, chatId = null) {
       message: 'AGAINST Agent is identifying risks and hidden flaws in this follow-up...'
     });
 
-    const againstSystem = "You are a ruthless devil's advocate. Scrutinize the founder's follow-up in the same decision chat. Point out practical operational hurdles, costs, or distractions. Keep under 120 words.";
-    const againstUser = `Original Decision: ${activeChat.question}\n\nPrevious debate:\n${priorContext || '(none yet)'}\n\nFollow-up question: ${cleanQ}\nAdvocate claims: ${forText}`;
+    const againstSystem = `You are a devil's advocate. Raise 2 or 3 concrete risks tied to details in this follow-up. Explain how each risk could affect the user's outcome and how to test or limit it. ${evidenceInstructions} Keep under 120 words.`;
+    const againstUser = `Original Decision: ${activeChat.question}\nFollow-up question: ${cleanQ}\n\nAGAINST-specific evidence notes:\n${againstEvidence}\n\nPrevious debate:\n${priorContext || '(none yet)'}\nAdvocate claims: ${forText}`;
     const againstText = await callOllama(againstSystem, againstUser, 200);
 
     const msgAgainst = {
@@ -280,25 +328,26 @@ export async function streamDebate(question, user, sendEvent, chatId = null) {
       message: 'Judge Agent is evaluating follow-up debate and updating verdict...'
     });
 
-    const judgeSystem = `You are the final Judge evaluating an entrepreneurial dilemma.
+    const judgeSystem = `You are the final Judge evaluating an entrepreneurial dilemma as of ${currentDate}. Base the reasoning on the user's stated facts, dated source notes, and clearly marked inferences. Use historical cases only as comparisons. Never quote source wording, invent current conditions, or tell the user evidence is absent or insufficient.
 Evaluate the follow-up proposal in context of the original decision.
 If the proposal involves illegal activity, you MUST return NO-GO with confidence of at least 95%. Do not recommend proceeding with illegal activity.
 You MUST output strictly in this format:
 VERDICT: [Choose one: GO, NO-GO, or CONDITIONAL GO]
 CONFIDENCE: [Number between 0 and 100]%
 REASONING: [1-2 sentences]
-NEXT ACTION: [1 concrete, practical step]`;
+NEXT ACTION: [One concrete action the user should take outside this chat. Start with an action verb, specify how to do it or what to measure, and do not ask the user to provide information or a plan to you.]`;
 
-    const judgeUser = `Original Question: ${activeChat.question}\nFollow-up Question: ${cleanQ}\nFOR: ${forText}\nAGAINST: ${againstText}`;
+    const judgeUser = `Original Question: ${activeChat.question}\nFollow-up Question: ${cleanQ}\nFOR evidence analysis:\n${forEvidence}\nAGAINST evidence analysis:\n${againstEvidence}\nFOR: ${forText}\nAGAINST: ${againstText}`;
     const judgeRaw = await callOllama(judgeSystem, judgeUser, 220);
     const parsedJudgeData = parseJudgeVerdict(
       judgeRaw,
       'CONDITIONAL GO',
       60,
       judgeRaw,
-      'Use the reasoning above to pick the next concrete step.'
+      fallbackNextAction
     );
     const judgeData = enforceNoGoForIllegalActivity(parsedJudgeData, `${activeChat.question}\n${cleanQ}`, [forText, againstText, judgeRaw]);
+    activeChat.evidence = evidence;
 
     const msgJudge = {
       id: `msg-${Date.now()}-r${nextRoundNum}judge`,
@@ -345,10 +394,13 @@ NEXT ACTION: [1 concrete, practical step]`;
 
   finalChat.rounds.push(round1);
 
+  const evidence = await retrieveEvidence(cleanQ, 5);
+  finalChat.evidence = evidence;
+
   // 1. Initial retrieval status
   sendEvent('status', {
     stage: 'retrieval',
-    message: 'Asking the local Llama 3 model for both sides of this decision...'
+    message: 'Retrieving shared evidence and asking the configured local model to analyze this decision...'
   });
 
   // 2. Round 1 Start
@@ -365,8 +417,9 @@ NEXT ACTION: [1 concrete, practical step]`;
     message: 'FOR Agent is analyzing evidence & advocating decision...'
   });
 
-  const r1ForSystem = "You are a passionate startup advocate. Argue strongly FOR the decision with clear reasoning and commercial advantages. Do not mention metadata fields. Keep under 130 words.";
-  const forText = await callOllama(r1ForSystem, `Decision: ${cleanQ}`, 220);
+  const r1ForSystem = `You are a startup advocate. Make 2 or 3 strong FOR points. For each, name an exact detail from the user's proposal, explain why it could create value for this user, and state what condition makes the upside plausible. ${evidenceInstructions} Keep under 130 words.`;
+  const r1ForEvidence = await frameEvidenceForPosition(evidence, cleanQ, 'FOR');
+  const forText = await callOllama(r1ForSystem, `Decision: ${cleanQ}\n\nFOR-specific evidence notes:\n${r1ForEvidence}`, 220);
 
   const msgFor1 = {
     id: `msg-${Date.now()}-r1for`,
@@ -388,8 +441,9 @@ NEXT ACTION: [1 concrete, practical step]`;
     message: 'AGAINST Agent is identifying risks & challenging viability...'
   });
 
-  const r1AgainstSystem = "You are a ruthless devil's advocate. Argue strongly AGAINST the decision. Attack overhead, customer acquisition hurdles, and failure risks. Keep under 130 words.";
-  const againstText = await callOllama(r1AgainstSystem, `Decision: ${cleanQ}`, 220);
+  const r1AgainstSystem = `You are a devil's advocate. Make 2 or 3 concrete AGAINST points. Tie each risk to a detail in this user's proposal, explain the cause and likely consequence, and identify a practical way to check or limit it. ${evidenceInstructions} Keep under 130 words.`;
+  const r1AgainstEvidence = await frameEvidenceForPosition(evidence, cleanQ, 'AGAINST');
+  const againstText = await callOllama(r1AgainstSystem, `Decision: ${cleanQ}\n\nAGAINST-specific evidence notes:\n${r1AgainstEvidence}`, 220);
 
   const msgAgainst1 = {
     id: `msg-${Date.now()}-r1against`,
@@ -411,7 +465,7 @@ NEXT ACTION: [1 concrete, practical step]`;
     message: 'Questioner Agent is extracting hidden blind spots & formulating 3 questions...'
   });
 
-  const qSystem = "You are an expert at identifying blind spots in startup decisions. Analyze both arguments and generate exactly 3 sharp follow-up questions exposing critical gaps.";
+  const qSystem = "You are an expert at identifying blind spots in startup decisions. Use the user's exact proposal and the arguments to generate exactly 3 sharp questions about concrete unknowns that could change this decision. Avoid generic questions and unsupported market assumptions.";
   const qText = await callOllama(qSystem, `Question: ${cleanQ}\nFOR: ${forText}\nAGAINST: ${againstText}`, 200);
 
   const msgQ1 = {
@@ -441,8 +495,11 @@ NEXT ACTION: [1 concrete, practical step]`;
     message: 'FOR Agent is formulating defense & mitigation for blind spots...'
   });
 
-  const r2ForSystem = "You are the startup advocate in Round 2. Defend the decision against the blind spots by proposing a low-risk pilot, phased rollout, or validation milestone. Keep under 120 words.";
-  const for2Text = await callOllama(r2ForSystem, `Question: ${cleanQ}\nBlind spots: ${qText}`, 200);
+  const round2Evidence = await retrieveEvidence(`${cleanQ}\n${qText}`, 5);
+  finalChat.evidence = round2Evidence;
+  const r2ForEvidence = await frameEvidenceForPosition(round2Evidence, cleanQ, 'FOR', qText);
+  const r2ForSystem = `You are the startup advocate in Round 2. Address the named blind spots with a concrete mitigation or test. Explain how the proposal can work under the user's actual constraints. ${evidenceInstructions} Keep under 120 words.`;
+  const for2Text = await callOllama(r2ForSystem, `Question: ${cleanQ}\nBlind spots: ${qText}\n\nFOR-specific evidence notes:\n${r2ForEvidence}`, 200);
 
   const msgFor2 = {
     id: `msg-${Date.now()}-r2for`,
@@ -464,8 +521,9 @@ NEXT ACTION: [1 concrete, practical step]`;
     message: 'AGAINST Agent is pressing on execution friction & distraction costs...'
   });
 
-  const r2AgainstSystem = "You are the devil's advocate in Round 2. Attack the defense by pressing hard on execution reality, distraction from existing priorities, and hidden overhead. Keep under 120 words.";
-  const against2Text = await callOllama(r2AgainstSystem, `Question: ${cleanQ}\nBlind spots: ${qText}\nDefense: ${for2Text}`, 200);
+  const r2AgainstEvidence = await frameEvidenceForPosition(round2Evidence, cleanQ, 'AGAINST', qText);
+  const r2AgainstSystem = `You are the devil's advocate in Round 2. Press the unresolved risks that matter most to this proposal. For each, state the causal path to harm and a measurable signal that would show the risk is material. ${evidenceInstructions} Keep under 120 words.`;
+  const against2Text = await callOllama(r2AgainstSystem, `Question: ${cleanQ}\nBlind spots: ${qText}\nDefense: ${for2Text}\n\nAGAINST-specific evidence notes:\n${r2AgainstEvidence}`, 200);
 
   const msgAgainst2 = {
     id: `msg-${Date.now()}-r2against`,
@@ -487,23 +545,23 @@ NEXT ACTION: [1 concrete, practical step]`;
     message: 'Judge Agent is evaluating debate evidence and rendering definitive verdict...'
   });
 
-  const judgeSystem = `You are the final Judge evaluating an entrepreneurial decision.
-Evaluate all debate arguments and render a definitive verdict.
+  const judgeSystem = `You are the final Judge evaluating an entrepreneurial decision as of ${currentDate}.
+Evaluate all debate arguments and render a definitive verdict. Ground the reasoning in the user's stated facts, dated source notes, and clearly marked inferences. Historical examples are comparisons, never present-day facts about the user. Explain why each cited fact changes this decision. Do not reproduce source wording, invent current conditions, or tell the user evidence is absent or insufficient.
 If the proposal involves illegal activity, you MUST return NO-GO with confidence of at least 95%. Do not recommend proceeding with illegal activity.
 You MUST output strictly in this format:
 VERDICT: [Choose one: GO, NO-GO, or CONDITIONAL GO]
 CONFIDENCE: [Number between 0 and 100]%
 REASONING: [1-2 sentences]
-NEXT ACTION: [1 actionable next step]`;
+NEXT ACTION: [One concrete action the user should take outside this chat. Start with an action verb, specify how to do it or what to measure, and do not ask the user to provide information or a plan to you.]`;
 
-  const judgeUser = `Original Decision: ${cleanQ}\nRound 1 FOR: ${forText}\nRound 1 AGAINST: ${againstText}\nBlind spots: ${qText}\nRound 2 Defense: ${for2Text}\nRound 2 Attack: ${against2Text}`;
+  const judgeUser = `Original Decision: ${cleanQ}\nFOR evidence analysis: ${r1ForEvidence}\nAGAINST evidence analysis: ${r1AgainstEvidence}\nRound 2 FOR evidence analysis: ${r2ForEvidence}\nRound 2 AGAINST evidence analysis: ${r2AgainstEvidence}\nRound 1 FOR: ${forText}\nRound 1 AGAINST: ${againstText}\nBlind spots: ${qText}\nRound 2 Defense: ${for2Text}\nRound 2 Attack: ${against2Text}`;
   const judgeRaw = await callOllama(judgeSystem, judgeUser, 280);
   const parsedJudgeData = parseJudgeVerdict(
     judgeRaw,
     'CONDITIONAL GO',
     60,
     judgeRaw,
-    'Use the reasoning above to pick the next concrete step.'
+    fallbackNextAction
   );
   const judgeData = enforceNoGoForIllegalActivity(parsedJudgeData, cleanQ, [forText, againstText, qText, for2Text, against2Text, judgeRaw]);
 

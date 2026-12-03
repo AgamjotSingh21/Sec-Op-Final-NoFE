@@ -1,6 +1,6 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import morgan from 'morgan';
 import path from 'path';
 import fs from 'fs';
@@ -9,13 +9,11 @@ import { connectDB, ChatStore, UserStore } from './db.js';
 import { seedInitialDataIfNeeded, streamDebate } from './services/debateService.js';
 import { hashPassword, verifyPassword, generateToken, verifyToken } from './utils/auth.js';
 
-dotenv.config();
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = process.env.PORT || 5001;
+const PORT = process.env.PORT || 5002;
 
 app.use(cors());
 app.use(express.json());
@@ -208,7 +206,15 @@ app.get('/api/debate/stream', async (req, res) => {
 // Delete chat
 app.delete('/api/chats/:id', async (req, res) => {
   try {
-    await ChatStore.delete(req.params.id);
+    const userId = req.user?.id;
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'Sign in to delete saved chats.' });
+    }
+    const chat = await ChatStore.getById(req.params.id, userId);
+    if (!chat) {
+      return res.status(404).json({ success: false, message: 'Chat not found.' });
+    }
+    await ChatStore.delete(req.params.id, userId);
     res.json({ success: true, message: 'Chat deleted' });
   } catch (error) {
     console.error('Error deleting chat:', error);

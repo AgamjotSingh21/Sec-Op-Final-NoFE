@@ -1,25 +1,24 @@
 import requests
 import os
 import re
+from datetime import date
 import chromadb
 from sentence_transformers import SentenceTransformer
+from retrieve_documents import retrieve_from_collection
 
 
 CHROMA_DB_PATH = os.getenv("CHROMA_DB_PATH", "./chroma_db")
 chroma = chromadb.PersistentClient(path=CHROMA_DB_PATH)
 collection = chroma.get_or_create_collection("startup_knowledge")
-embed_model = SentenceTransformer("all-MiniLM-L6-v2")
+embed_model = SentenceTransformer("all-MiniLM-L6-v2", local_files_only=True)
+CURRENT_DATE = date.today().isoformat()
 
 def embed_text(text):
     return embed_model.encode(text).tolist()
 
 def search_db(query, n=5):
-    query_vector = embed_text(query)
-    results = collection.query(
-        query_embeddings=[query_vector],
-        n_results=n
-    )
-    return results["documents"][0]
+    evidence = retrieve_from_collection(query, collection, embed_model, n)
+    return [f"{item['text']} (Source: {item['source']})" for item in evidence]
 
 def call_llm(system_prompt, user_message):
     url = "http://localhost:11434/api/generate"
@@ -33,6 +32,23 @@ def call_llm(system_prompt, user_message):
     })
     
     return response.json()["response"]
+
+def frame_evidence_for_position(question, docs, position, focus=""):
+    if not docs:
+        return "Analyze the proposal from the user's stated details and constraints. Do not refer to sources or retrieval."
+    system = f"""You prepare evidence notes for the {position} side of a decision debate as of {CURRENT_DATE}.
+For each useful source, write one short, question-specific implication from this side's perspective.
+Preserve what the source actually establishes, including dates, numbers, and conditions, but explain why it matters to this exact decision.
+Treat older or undated material as historical context, never proof of today's market.
+Do not copy any source sentence, use quotation marks, add outside facts, or repeat generic background.
+Drop evidence that does not materially apply. Append its source filename and case ID in parentheses.
+Return at most 3 concise bullets. If nothing is specifically relevant, say so."""
+    user = f"""User's exact decision: {question}
+Current focus: {focus or 'Initial decision'}
+
+Source evidence (input only; do not echo its wording):
+{chr(10).join(docs[:5])}"""
+    return call_llm(system, user)
 
 def clean_and_ensure_verdict(text):
     if not text:
@@ -130,11 +146,11 @@ def clean_and_ensure_verdict(text):
     return final_output
 
 def for_agent(question, docs):
-    context = "\n\n".join(docs[:3])
+    context = frame_evidence_for_position(question, docs, "FOR")
     system = """You are a passionate startup advocate. 
-Argue as strongly as possible FOR the user's decision.
-Use the provided documents as evidence.
-Do NOT mention metadata fields like Year, Company, ID, Domain, or Stage.
+Argue FOR the user's decision with 2 or 3 specific points. For each, name a detail from the proposal, explain the mechanism that could create value for this user, and state a condition that must hold.
+Use only the tailored evidence notes below. Tie each fact to a specific feature of this decision. Mark scenario-based conclusions as inferences. Never state current market conditions unless dated notes support them. Never quote, copy a distinctive phrase, or restate source wording. Do not add facts beyond the notes; cite only the source label.
+Do NOT mention metadata fields like Year, Company, ID, Domain, or Stage. Never tell the user evidence is absent, insufficient, unavailable, or missing; do not mention retrieval.
 Never hedge. Never be diplomatic. Take a strong position."""
     
     user = f"""Decision: {question}
@@ -147,11 +163,11 @@ Argue strongly FOR this decision."""
     return call_llm(system, user)
 
 def against_agent(question, docs):
-    context = "\n\n".join(docs[:3])
+    context = frame_evidence_for_position(question, docs, "AGAINST")
     system = """You are a ruthless devil's advocate.
-Argue as strongly as possible AGAINST the user's decision.
-Use the provided documents as evidence.
-Do NOT mention metadata fields like Year, Company, ID, Domain, or Stage.
+Argue AGAINST the user's decision with 2 or 3 concrete risks. Tie each risk to a detail in this proposal, explain its likely consequence, and say how the user can check or limit it.
+Use only the tailored evidence notes below. Mark scenario-based conclusions as inferences. Never state current market conditions unless dated notes support them. Never quote, copy a distinctive phrase, or restate source wording. Do not add facts beyond the notes; cite only the source label.
+Do NOT mention metadata fields like Year, Company, ID, Domain, or Stage. Never tell the user evidence is absent, insufficient, unavailable, or missing; do not mention retrieval.
 Never hedge. Never be diplomatic. Take a strong position."""
     
     user = f"""Decision: {question}
@@ -166,8 +182,8 @@ Argue strongly AGAINST this decision."""
 def questioner_agent(question, for_output, against_output):
     system = """You are an expert at finding blind spots in startup decisions.
 Read both arguments and identify what BOTH agents missed.
-Then generate exactly 3 sharp follow-up questions.
-Do NOT mention metadata fields like Year, Company, ID, Domain, or Stage.
+Then generate exactly 3 sharp questions about concrete unknowns that could change this exact decision. Avoid generic questions and unsupported market assumptions.
+Do NOT mention metadata fields like Year, Company, ID, Domain, or Stage. Never tell the user evidence is absent, insufficient, unavailable, or missing; do not mention retrieval.
 These questions should expose the most critical gaps."""
     
     user = f"""Original question: {question}
@@ -179,18 +195,17 @@ AGAINST argued: {against_output}
 Identify blind spots and generate 3 follow-up questions."""
     
     blind_spots = call_llm(system, user)
-    search_query = f"{question} {blind_spots[:200]}"
-    new_docs = search_db(search_query, n=3)
+    search_query = f"{question}\nKey blind spots: {blind_spots}"
+    new_docs = search_db(search_query, n=5)
     
     return blind_spots, new_docs
 
 def for_agent_round2(question, blind_spots, docs):
-    context = "\n\n".join(docs[:4])
+    context = frame_evidence_for_position(question, docs, "FOR", blind_spots)
     system = """You are a passionate startup advocate in Round 2 of a debate.
-Address the blind spots and follow-up questions raised by the Questioner.
-Defend the user's decision vigorously against these criticisms.
-Use the provided documents as evidence.
-Do NOT mention metadata fields like Year, Company, ID, Domain, or Stage.
+Address the blind spots and defend the user's decision with concrete mitigations or tests tied to the user's actual constraints.
+Use only the tailored evidence notes below. Tie each fact to a specific way the decision can address a blind spot. Mark inferences; do not assert current market conditions without dated support. Never quote, copy a distinctive phrase, or restate source wording. Do not add facts beyond the notes; cite only the source label.
+Do NOT mention metadata fields like Year, Company, ID, Domain, or Stage. Never tell the user evidence is absent, insufficient, unavailable, or missing; do not mention retrieval.
 Never hedge. Never be diplomatic. Take a strong, confident position in favor of the decision."""
 
     user = f"""Original Decision Question: {question}
@@ -206,11 +221,10 @@ Address the blind spots and argue strongly FOR the decision in context of the or
     return call_llm(system, user)
 
 def against_agent_round2(question, blind_spots, docs):
-    context = "\n\n".join(docs[:4])
+    context = frame_evidence_for_position(question, docs, "AGAINST", blind_spots)
     system = """You are a ruthless devil's advocate in Round 2 of a debate.
-Exploit the blind spots and follow-up questions raised by the Questioner.
-Attack the user's decision by pressing hard on these critical vulnerabilities and risks.
-Use the provided documents as evidence.
+Attack the user's decision by explaining 2 or 3 specific paths from a blind spot to a bad outcome, and give a practical signal the user can measure.
+Use only the tailored evidence notes below. Mark inferences; do not assert current market conditions without dated support. Never quote, copy a distinctive phrase, or restate source wording. Do not add facts beyond the notes; cite only the source label.
 Do NOT mention metadata fields like Year, Company, ID, Domain, or Stage.
 Never hedge. Never be diplomatic. Take a strong, uncompromising position against the decision."""
 
@@ -230,7 +244,7 @@ Exploit the blind spots and argue strongly AGAINST the decision in context of th
 def judge_agent(question, r1_for, r1_against,
                 blind_spots, r2_for, r2_against, docs):
 
-    system = """You are the final Judge evaluating an entrepreneurial decision.
+    system = f"""You are the final Judge evaluating an entrepreneurial decision as of {CURRENT_DATE}.
 
 Your task is to evaluate ONLY the business decision described in the user's original question.
 
@@ -277,8 +291,10 @@ EVIDENCE AND DECISION QUALITY RULES:
    question. Avoid generic advice such as "conduct market research"
    unless you specify what must be validated and how.
 
-6. Distinguish facts supplied by the user, evidence from documents,
-   and assumptions. Never present assumptions as established facts.
+6. Distinguish facts supplied by the user, dated source-grounded evidence notes,
+   and assumptions. Never present assumptions as established facts. Treat old cases as comparisons, not current market facts.
+7. Never invent present-day market conditions or statistics.
+8. Paraphrase evidence. Never quote source wording or repeat a distinctive phrase.
    
 ACTIONABLE DECISION REQUIREMENTS:
 - Convert each major risk into a practical test, the metric to measure, and how the result should affect the decision.
@@ -313,12 +329,23 @@ STRONGEST OPPOSING POINT:
 UNRESOLVED BLIND SPOTS:
 NEXT ACTION:
 
+NEXT ACTION RULE:
+Give one concrete step the founder should take outside this chat. Start with an action verb and say what to measure or how to do it. Never ask the user to provide more information, a plan, or a revised proposal to you.
+
 Do not output a historical case summary or a second, conflicting verdict.
 Do not call the decision a "success" or "failure"; evaluate whether the
 user should proceed with the proposed decision."""
 
+    for_evidence = frame_evidence_for_position(question, docs, "FOR")
+    against_evidence = frame_evidence_for_position(question, docs, "AGAINST")
     user = f"""ORIGINAL BUSINESS QUESTION:
 {question}
+
+FOR-SPECIFIC EVIDENCE NOTES:
+{for_evidence}
+
+AGAINST-SPECIFIC EVIDENCE NOTES:
+{against_evidence}
 
 ROUND 1 — FOR:
 {r1_for}
