@@ -193,12 +193,18 @@ app.get('/api/debate/stream', async (req, res) => {
     res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
   };
 
+  // Keep-alive comment every 15s. On CPU-only hosts (e.g. free Hugging Face
+  // Spaces) a single model call can take minutes, and proxies drop idle streams.
+  const heartbeat = setInterval(() => res.write(': ping\n\n'), 15000);
+  req.on('close', () => clearInterval(heartbeat));
+
   try {
     await streamDebate(question.trim(), user, sendEvent, chatId);
-    res.end();
   } catch (err) {
     console.error('Stream debate error:', err);
     sendEvent('error', { message: err.message });
+  } finally {
+    clearInterval(heartbeat);
     res.end();
   }
 });

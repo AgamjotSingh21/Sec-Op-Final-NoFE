@@ -52,6 +52,8 @@ function formatCurrentTime() {
 
 const OLLAMA_URL = process.env.OLLAMA_URL || 'http://127.0.0.1:11434';
 let resolvedModel = process.env.OLLAMA_MODEL || null;
+// Per-call limit. Raise it on slow CPU-only machines (start-public.ps1 sets 15 min).
+const OLLAMA_TIMEOUT_MS = Number(process.env.OLLAMA_TIMEOUT_MS) || 180000;
 
 async function resolveModel() {
   if (resolvedModel) return resolvedModel;
@@ -96,7 +98,7 @@ async function callOllama(systemPrompt, userPrompt, numPredict = 300) {
         num_predict: numPredict
       }
     }),
-    signal: AbortSignal.timeout(180000)
+    signal: AbortSignal.timeout(OLLAMA_TIMEOUT_MS)
   });
 
   if (!res.ok) {

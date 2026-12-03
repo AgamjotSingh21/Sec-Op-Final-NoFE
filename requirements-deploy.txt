@@ -1,0 +1,5 @@
+# Minimal Python dependencies needed by the web dashboard's retrieval step
+# (retrieve_documents.py) and by build_db.py. The full requirements.txt is for
+# local research/evaluation and pulls in TensorFlow, Jupyter, etc.
+chromadb==1.5.7
+sentence-transformers==5.4.0
