@@ -30,6 +30,14 @@ function cleanJudgeNextAction(value) {
   return action;
 }
 
+function shortChatTitle(question = '') {
+  let title = question.trim().replace(/[?!.…]+$/, '').replace(/\s+/g, ' ');
+  title = title.replace(/^(?:(?:do you think|what do you think|should|could|would|can)\s+(?:i|we)\s+|i(?:'m| am)\s+(?:thinking of|considering|planning to|going to)\s+|i\s+want to\s+)/i, '');
+  title = title.split(' ').filter(Boolean).slice(0, 5).join(' ');
+  if (title.length > 30) title = `${title.slice(0, 27).trimEnd()}…`;
+  return title ? title[0].toUpperCase() + title.slice(1) : 'Startup decision';
+}
+
 export default function App() {
   const [chats, setChats] = useState([]);
   const [activeChatId, setActiveChatId] = useState(null);
@@ -253,6 +261,56 @@ export default function App() {
           title: data.title || prev.title,
           question: data.question || prev.question
         } : prev);
+        return;
+      }
+
+      if (event === 'scope_redirect') {
+        setCurrentChat(prev => {
+          if (!prev) return prev;
+          const rounds = (prev.rounds || []).map(round => ({ ...round, messages: [...(round.messages || [])] }));
+          const target = rounds[rounds.length - 1];
+          if (target) {
+            target.title = 'Request outside startup decision support';
+            target.messages.push({
+              id: `scope-redirect-${Date.now()}`,
+              sender: 'judge',
+              senderLabel: 'Debate Engine',
+              avatarText: 'i',
+              color: 'purple',
+              text: data.message,
+              timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true })
+            });
+          }
+          return { ...prev, rounds };
+        });
+        debatingRef.current = false;
+        setIsDebating(false);
+        setActiveAgentStatus(null);
+        return;
+      }
+
+      if (event === 'illegal_activity') {
+        setCurrentChat(prev => {
+          if (!prev) return prev;
+          const rounds = (prev.rounds || []).map(round => ({ ...round, messages: [...(round.messages || [])] }));
+          const target = rounds[rounds.length - 1];
+          if (target) {
+            target.title = 'Safety check';
+            target.messages.push({
+              id: `illegal-activity-${Date.now()}`,
+              sender: 'judge',
+              senderLabel: 'Debate Engine',
+              avatarText: 'Judge',
+              color: 'purple',
+              text: data.message,
+              timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true })
+            });
+          }
+          return { ...prev, rounds };
+        });
+        debatingRef.current = false;
+        setIsDebating(false);
+        setActiveAgentStatus(null);
         return;
       }
 
@@ -486,7 +544,14 @@ export default function App() {
   function renderJudgeContent(message) {
     const vd = message.verdictData;
     if (!vd) {
-      return <div className="message-text">{cleanAgentDisplayText(message.text)}</div>;
+      return (
+        <div className="message-text">
+          {cleanAgentDisplayText(message.text)
+            .split('\n')
+            .filter(line => line.trim())
+            .map((line, idx) => <p key={idx}>{line}</p>)}
+        </div>
+      );
     }
 
     return (
@@ -605,7 +670,7 @@ export default function App() {
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="chat-item-icon">
                         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                       </svg>
-                      <span className="chat-item-title">{chat.title}</span>
+                      <span className="chat-item-title" title={chat.title}>{shortChatTitle(chat.title)}</span>
                       <button
                         type="button"
                         className="past-chat-delete"
