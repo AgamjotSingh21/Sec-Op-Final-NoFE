@@ -13,7 +13,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = process.env.PORT || 5001;
+const PORT = process.env.PORT || 5002;
 
 app.use(cors());
 app.use(express.json());
@@ -133,7 +133,8 @@ app.get('/api/chats', async (req, res) => {
   try {
     const userId = req.user ? req.user.id : null;
     if (!userId) {
-      return res.json({ success: true, chats: [] });
+      // 401 (not an empty list) so the dashboard knows the login expired and asks to sign in again
+      return res.status(401).json({ success: false, message: 'Your session has expired. Please sign in again.' });
     }
     const chats = await ChatStore.getAll(userId);
     res.json({ success: true, chats });
@@ -147,6 +148,9 @@ app.get('/api/chats', async (req, res) => {
 app.get('/api/chats/:id', async (req, res) => {
   try {
     const userId = req.user ? req.user.id : null;
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'Your session has expired. Please sign in again.' });
+    }
     const chat = await ChatStore.getById(req.params.id, userId);
     if (!chat) {
       return res.status(404).json({ success: false, message: 'Chat not found' });
@@ -177,6 +181,10 @@ app.get('/api/debate/stream', async (req, res) => {
   }
   if (!user && req.user) {
     user = req.user;
+  }
+  // Without a valid login the debate would be saved to no one's history, so refuse it.
+  if (!user?.id) {
+    return res.status(401).json({ success: false, message: 'Your session has expired. Please sign in again to save your chats.' });
   }
 
   // Set SSE Headers

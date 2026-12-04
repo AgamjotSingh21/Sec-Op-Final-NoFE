@@ -101,6 +101,10 @@ export default function App() {
     try {
       const headers = token ? { Authorization: `Bearer ${token}` } : {};
       const res = await fetch('/api/chats', { headers });
+      if (res.status === 401) {
+        handleSessionExpired();
+        return;
+      }
       const data = await res.json();
       if (data.success) {
         setChats(data.chats || []);
@@ -117,6 +121,10 @@ export default function App() {
       setLoading(true);
       const headers = token ? { Authorization: `Bearer ${token}` } : {};
       const res = await fetch(`/api/chats/${id}`, { headers });
+      if (res.status === 401) {
+        handleSessionExpired();
+        return;
+      }
       const data = await res.json();
       if (data.success && requestId === chatLoadRequestRef.current && activeChatId === id && !debatingRef.current) {
         chatIdRef.current = data.chat.id;
@@ -261,6 +269,7 @@ export default function App() {
           title: data.title || prev.title,
           question: data.question || prev.question
         } : prev);
+        fetchChats();
         return;
       }
 
@@ -286,6 +295,7 @@ export default function App() {
         debatingRef.current = false;
         setIsDebating(false);
         setActiveAgentStatus(null);
+        fetchChats();
         return;
       }
 
@@ -311,6 +321,7 @@ export default function App() {
         debatingRef.current = false;
         setIsDebating(false);
         setActiveAgentStatus(null);
+        fetchChats();
         return;
       }
 
@@ -409,6 +420,7 @@ export default function App() {
         debatingRef.current = false;
         setIsDebating(false);
         setActiveAgentStatus(null);
+        fetchChats();
       }
     };
 
@@ -416,6 +428,11 @@ export default function App() {
       const res = await fetch(`/api/debate/stream?${params.toString()}`, {
         headers: { Accept: 'text/event-stream' }
       });
+      if (res.status === 401) {
+        handleSessionExpired();
+        setInputText(query);
+        return;
+      }
       if (!res.ok || !res.body) {
         const detail = await res.text();
         throw new Error(detail || `Debate request failed (${res.status})`);
@@ -507,6 +524,15 @@ export default function App() {
           setActiveChatId(null);
         }
       });
+  }
+
+  // The saved login is no longer accepted by the server (e.g. the server's JWT_SECRET changed).
+  // Sign out locally and ask the user to sign in again, instead of silently showing no chats.
+  function handleSessionExpired() {
+    handleLogout();
+    setAuthMode('login');
+    setAuthError('Your session has expired. Please sign in again to see and save your chats.');
+    setShowAuthModal(true);
   }
 
   function handleLogout() {
