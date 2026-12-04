@@ -1,0 +1,802 @@
+[
+  {
+    "case_id": "case_001",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.9736712368039329,
+    "runtime_seconds": 130.5226755131453,
+    "correct": true
+  },
+  {
+    "case_id": "case_002",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.8613646297782304,
+    "runtime_seconds": 128.71394232669795,
+    "correct": true
+  },
+  {
+    "case_id": "case_003",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.9799151711754074,
+    "runtime_seconds": 129.11383981141182,
+    "correct": true
+  },
+  {
+    "case_id": "case_004",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.9000904032522901,
+    "runtime_seconds": 128.07737244383827,
+    "correct": true
+  },
+  {
+    "case_id": "case_005",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.9399739367030311,
+    "runtime_seconds": 131.51222325654211,
+    "correct": true
+  },
+  {
+    "case_id": "case_006",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9474997336753489,
+    "runtime_seconds": 128.24442764156456,
+    "correct": true
+  },
+  {
+    "case_id": "case_007",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.9319567622075126,
+    "runtime_seconds": 128.8341227510751,
+    "correct": true
+  },
+  {
+    "case_id": "case_008",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.8984665609312036,
+    "runtime_seconds": 131.234583524504,
+    "correct": true
+  },
+  {
+    "case_id": "case_009",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9084479331092287,
+    "runtime_seconds": 130.90431644001504,
+    "correct": true
+  },
+  {
+    "case_id": "case_010",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9805668699055917,
+    "runtime_seconds": 131.60522207939124,
+    "correct": true
+  },
+  {
+    "case_id": "case_011",
+    "actual_verdict": "GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.6184997736034599,
+    "runtime_seconds": 131.88756187209907,
+    "correct": false
+  },
+  {
+    "case_id": "case_012",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.8849161314249905,
+    "runtime_seconds": 130.14228167959033,
+    "correct": true
+  },
+  {
+    "case_id": "case_013",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9797067026980111,
+    "runtime_seconds": 130.39408077447484,
+    "correct": true
+  },
+  {
+    "case_id": "case_014",
+    "actual_verdict": "GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.7734857667101365,
+    "runtime_seconds": 128.02551991252798,
+    "correct": false
+  },
+  {
+    "case_id": "case_015",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9423131619304921,
+    "runtime_seconds": 131.92677641445945,
+    "correct": true
+  },
+  {
+    "case_id": "case_016",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.922489020280299,
+    "runtime_seconds": 131.3559948899626,
+    "correct": true
+  },
+  {
+    "case_id": "case_017",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9479334863997552,
+    "runtime_seconds": 129.38050813623684,
+    "correct": true
+  },
+  {
+    "case_id": "case_018",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.9234161340657292,
+    "runtime_seconds": 128.8192695235989,
+    "correct": true
+  },
+  {
+    "case_id": "case_019",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.9136662636621392,
+    "runtime_seconds": 130.9571355272025,
+    "correct": true
+  },
+  {
+    "case_id": "case_020",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9890729615109599,
+    "runtime_seconds": 129.6758299658642,
+    "correct": true
+  },
+  {
+    "case_id": "case_021",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.845512580099335,
+    "runtime_seconds": 129.22472624597023,
+    "correct": true
+  },
+  {
+    "case_id": "case_022",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.9287028481856285,
+    "runtime_seconds": 128.07963234162006,
+    "correct": true
+  },
+  {
+    "case_id": "case_023",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.8965406594301552,
+    "runtime_seconds": 129.64692208253697,
+    "correct": true
+  },
+  {
+    "case_id": "case_024",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.6278937490946862,
+    "runtime_seconds": 131.69147169141903,
+    "correct": false
+  },
+  {
+    "case_id": "case_025",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.9501625901361995,
+    "runtime_seconds": 130.26619747073553,
+    "correct": true
+  },
+  {
+    "case_id": "case_026",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.960060068650876,
+    "runtime_seconds": 128.46294970088294,
+    "correct": true
+  },
+  {
+    "case_id": "case_027",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.9461767609311077,
+    "runtime_seconds": 128.67370376967017,
+    "correct": true
+  },
+  {
+    "case_id": "case_028",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.8679392629503554,
+    "runtime_seconds": 131.77268583084032,
+    "correct": true
+  },
+  {
+    "case_id": "case_029",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.8793009616794076,
+    "runtime_seconds": 130.21264166098456,
+    "correct": true
+  },
+  {
+    "case_id": "case_030",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9305640616699956,
+    "runtime_seconds": 129.7496208143122,
+    "correct": true
+  },
+  {
+    "case_id": "case_031",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.9572291639872708,
+    "runtime_seconds": 131.81852048619479,
+    "correct": true
+  },
+  {
+    "case_id": "case_032",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9172942693166527,
+    "runtime_seconds": 129.43687898324555,
+    "correct": true
+  },
+  {
+    "case_id": "case_033",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.9594100171864863,
+    "runtime_seconds": 129.05939987850118,
+    "correct": true
+  },
+  {
+    "case_id": "case_034",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.8270993640294085,
+    "runtime_seconds": 131.51686535947752,
+    "correct": true
+  },
+  {
+    "case_id": "case_035",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.8613914470086435,
+    "runtime_seconds": 128.2566909446389,
+    "correct": true
+  },
+  {
+    "case_id": "case_036",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.935462331670174,
+    "runtime_seconds": 128.10687307743942,
+    "correct": true
+  },
+  {
+    "case_id": "case_037",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.7901879538218505,
+    "runtime_seconds": 128.8490724848293,
+    "correct": false
+  },
+  {
+    "case_id": "case_038",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9600347534400162,
+    "runtime_seconds": 130.3922218540342,
+    "correct": true
+  },
+  {
+    "case_id": "case_039",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.8553972717465085,
+    "runtime_seconds": 128.58911142132825,
+    "correct": true
+  },
+  {
+    "case_id": "case_040",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.8399169710403392,
+    "runtime_seconds": 129.98345963659102,
+    "correct": true
+  },
+  {
+    "case_id": "case_041",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.9744375668131605,
+    "runtime_seconds": 129.82254719770611,
+    "correct": true
+  },
+  {
+    "case_id": "case_042",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.8980876069022488,
+    "runtime_seconds": 129.3774414874324,
+    "correct": true
+  },
+  {
+    "case_id": "case_043",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.9205973522435632,
+    "runtime_seconds": 130.48302399666792,
+    "correct": true
+  },
+  {
+    "case_id": "case_044",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.8615258433905315,
+    "runtime_seconds": 128.74949230078826,
+    "correct": true
+  },
+  {
+    "case_id": "case_045",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.8266925672378427,
+    "runtime_seconds": 130.83258642759705,
+    "correct": true
+  },
+  {
+    "case_id": "case_046",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.9194185254460895,
+    "runtime_seconds": 128.4005734701121,
+    "correct": true
+  },
+  {
+    "case_id": "case_047",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.9685573640848382,
+    "runtime_seconds": 130.81265106806555,
+    "correct": true
+  },
+  {
+    "case_id": "case_048",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.8234740478055903,
+    "runtime_seconds": 130.6872695098605,
+    "correct": true
+  },
+  {
+    "case_id": "case_049",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.8260599816968749,
+    "runtime_seconds": 129.8867430330274,
+    "correct": true
+  },
+  {
+    "case_id": "case_050",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9757705154354523,
+    "runtime_seconds": 130.52464578419747,
+    "correct": true
+  },
+  {
+    "case_id": "case_051",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.8469002756501764,
+    "runtime_seconds": 128.4431877113002,
+    "correct": true
+  },
+  {
+    "case_id": "case_052",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.9795117196653174,
+    "runtime_seconds": 128.00135554463793,
+    "correct": true
+  },
+  {
+    "case_id": "case_053",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.8640348215896936,
+    "runtime_seconds": 128.6106871628743,
+    "correct": true
+  },
+  {
+    "case_id": "case_054",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.8689196727059875,
+    "runtime_seconds": 129.4255569148016,
+    "correct": true
+  },
+  {
+    "case_id": "case_055",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.9596385652595768,
+    "runtime_seconds": 129.50231497885656,
+    "correct": true
+  },
+  {
+    "case_id": "case_056",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.5608114806596546,
+    "runtime_seconds": 128.75126372235428,
+    "correct": false
+  },
+  {
+    "case_id": "case_057",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9665386404343169,
+    "runtime_seconds": 129.9500686485811,
+    "correct": true
+  },
+  {
+    "case_id": "case_058",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.9254057242142408,
+    "runtime_seconds": 131.52770689477993,
+    "correct": true
+  },
+  {
+    "case_id": "case_059",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.9807469449160475,
+    "runtime_seconds": 128.22397455498222,
+    "correct": true
+  },
+  {
+    "case_id": "case_060",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.8216253578155228,
+    "runtime_seconds": 130.90522050263306,
+    "correct": true
+  },
+  {
+    "case_id": "case_061",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.89356679587327,
+    "runtime_seconds": 129.28602944162157,
+    "correct": true
+  },
+  {
+    "case_id": "case_062",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.8772333938427082,
+    "runtime_seconds": 128.45328136821783,
+    "correct": true
+  },
+  {
+    "case_id": "case_063",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.8906099017933036,
+    "runtime_seconds": 129.20326623027586,
+    "correct": true
+  },
+  {
+    "case_id": "case_064",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9881133484796387,
+    "runtime_seconds": 128.14283923746927,
+    "correct": true
+  },
+  {
+    "case_id": "case_065",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9350512524221603,
+    "runtime_seconds": 129.2151879849091,
+    "correct": true
+  },
+  {
+    "case_id": "case_066",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.8300063886454172,
+    "runtime_seconds": 131.23858866636434,
+    "correct": true
+  },
+  {
+    "case_id": "case_067",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.9327965744070054,
+    "runtime_seconds": 130.27930895249642,
+    "correct": true
+  },
+  {
+    "case_id": "case_068",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.90806761267242,
+    "runtime_seconds": 128.50841474655434,
+    "correct": true
+  },
+  {
+    "case_id": "case_069",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.6500197245159416,
+    "runtime_seconds": 128.25940988804567,
+    "correct": false
+  },
+  {
+    "case_id": "case_070",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.835186275946329,
+    "runtime_seconds": 130.0789708629412,
+    "correct": true
+  },
+  {
+    "case_id": "case_071",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.7860339040209007,
+    "runtime_seconds": 130.5114622377031,
+    "correct": false
+  },
+  {
+    "case_id": "case_072",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.9493972969203379,
+    "runtime_seconds": 129.57632440730492,
+    "correct": true
+  },
+  {
+    "case_id": "case_073",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9028755324980406,
+    "runtime_seconds": 129.50900417469887,
+    "correct": true
+  },
+  {
+    "case_id": "case_074",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.8452777961468306,
+    "runtime_seconds": 130.4993472135555,
+    "correct": true
+  },
+  {
+    "case_id": "case_075",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.851449427449706,
+    "runtime_seconds": 130.21365271527603,
+    "correct": true
+  },
+  {
+    "case_id": "case_076",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.8592797961637814,
+    "runtime_seconds": 130.82209138260643,
+    "correct": true
+  },
+  {
+    "case_id": "case_077",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.835059588069716,
+    "runtime_seconds": 131.40585025301607,
+    "correct": true
+  },
+  {
+    "case_id": "case_078",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.8658723238732379,
+    "runtime_seconds": 131.50824523200737,
+    "correct": true
+  },
+  {
+    "case_id": "case_079",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.8431394972901509,
+    "runtime_seconds": 131.09255226217863,
+    "correct": true
+  },
+  {
+    "case_id": "case_080",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.9357621141132445,
+    "runtime_seconds": 131.98483696214103,
+    "correct": true
+  },
+  {
+    "case_id": "case_081",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9791379275597538,
+    "runtime_seconds": 130.86936321141965,
+    "correct": true
+  },
+  {
+    "case_id": "case_082",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.8262126666336825,
+    "runtime_seconds": 128.84424176706625,
+    "correct": true
+  },
+  {
+    "case_id": "case_083",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.8593142900746898,
+    "runtime_seconds": 129.16223196544735,
+    "correct": true
+  },
+  {
+    "case_id": "case_084",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.9323542796348028,
+    "runtime_seconds": 128.42095953844154,
+    "correct": true
+  },
+  {
+    "case_id": "case_085",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.8929700549886017,
+    "runtime_seconds": 128.88008438266863,
+    "correct": true
+  },
+  {
+    "case_id": "case_086",
+    "actual_verdict": "GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.7765220621818629,
+    "runtime_seconds": 131.51158785836196,
+    "correct": false
+  },
+  {
+    "case_id": "case_087",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.932225710765075,
+    "runtime_seconds": 130.03946875071043,
+    "correct": true
+  },
+  {
+    "case_id": "case_088",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.9544303835055643,
+    "runtime_seconds": 131.7433892955543,
+    "correct": true
+  },
+  {
+    "case_id": "case_089",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9567087132421235,
+    "runtime_seconds": 129.10275849518885,
+    "correct": true
+  },
+  {
+    "case_id": "case_090",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.9794805578667496,
+    "runtime_seconds": 131.52109364810082,
+    "correct": true
+  },
+  {
+    "case_id": "case_091",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.8730020110935847,
+    "runtime_seconds": 131.76940447940433,
+    "correct": true
+  },
+  {
+    "case_id": "case_092",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.8356290396311591,
+    "runtime_seconds": 131.85436922420277,
+    "correct": true
+  },
+  {
+    "case_id": "case_093",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.8324220861327531,
+    "runtime_seconds": 129.29328166795463,
+    "correct": true
+  },
+  {
+    "case_id": "case_094",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.950739489491441,
+    "runtime_seconds": 128.84744392692738,
+    "correct": true
+  },
+  {
+    "case_id": "case_095",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.7279504349433744,
+    "runtime_seconds": 128.57595977100453,
+    "correct": false
+  },
+  {
+    "case_id": "case_096",
+    "actual_verdict": "NO-GO",
+    "predicted_verdict": "NO-GO",
+    "confidence": 0.9444205213082583,
+    "runtime_seconds": 128.32458284271368,
+    "correct": true
+  },
+  {
+    "case_id": "case_097",
+    "actual_verdict": "GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.7599198166882004,
+    "runtime_seconds": 129.97664743866005,
+    "correct": false
+  },
+  {
+    "case_id": "case_098",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.861006172213956,
+    "runtime_seconds": 129.07158400966927,
+    "correct": true
+  },
+  {
+    "case_id": "case_099",
+    "actual_verdict": "GO",
+    "predicted_verdict": "GO",
+    "confidence": 0.8388386272635985,
+    "runtime_seconds": 129.51492541419668,
+    "correct": true
+  },
+  {
+    "case_id": "case_100",
+    "actual_verdict": "CONDITIONAL GO",
+    "predicted_verdict": "CONDITIONAL GO",
+    "confidence": 0.9773244659710557,
+    "runtime_seconds": 130.45611550417394,
+    "correct": true
+  }
+]
