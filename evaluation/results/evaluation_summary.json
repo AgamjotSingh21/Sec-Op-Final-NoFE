@@ -1,114 +1,97 @@
 {
   "total_cases": 100,
-  "correct_cases": 33,
-  "incorrect_cases": 67,
-  "accuracy": 0.33,
-  "average_confidence": 79.4,
-  "average_confidence_when_correct": 79.24,
-  "average_confidence_when_incorrect": 79.48,
-  "average_runtime_seconds": 159.403,
-  "total_evaluation_runtime_seconds": 15940.324,
+  "correct_cases": 90,
+  "incorrect_cases": 10,
+  "accuracy": 0.9,
+  "average_confidence": 0.8882789215620399,
+  "average_confidence_when_correct": 0.9084063054440437,
+  "average_confidence_when_incorrect": 0.7071324666240069,
+  "average_runtime_seconds": 129.85603798541956,
+  "total_evaluation_runtime_seconds": 12985.603798541957,
+  "confusion_matrix": {
+    "GO": {
+      "GO": 30,
+      "CONDITIONAL GO": 3,
+      "NO-GO": 1
+    },
+    "CONDITIONAL GO": {
+      "GO": 2,
+      "CONDITIONAL GO": 31,
+      "NO-GO": 0
+    },
+    "NO-GO": {
+      "GO": 1,
+      "CONDITIONAL GO": 3,
+      "NO-GO": 29
+    }
+  },
   "per_class": {
     "GO": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1_score": 0.0,
+      "precision": 0.9090909090909091,
+      "recall": 0.8823529411764706,
+      "f1_score": 0.8955223880597014,
       "support": 34
     },
     "CONDITIONAL GO": {
-      "precision": 0.33,
-      "recall": 1.0,
-      "f1_score": 0.4962,
+      "precision": 0.8378378378378378,
+      "recall": 0.9393939393939394,
+      "f1_score": 0.8857142857142858,
       "support": 33
     },
     "NO-GO": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1_score": 0.0,
+      "precision": 0.9666666666666667,
+      "recall": 0.8787878787878788,
+      "f1_score": 0.9206349206349207,
       "support": 33
     }
   },
-  "macro_precision": 0.11,
-  "macro_recall": 0.3333,
-  "macro_f1": 0.1654,
-  "weighted_precision": 0.1089,
-  "weighted_recall": 0.33,
-  "weighted_f1": 0.1638,
-  "confusion_matrix": {
-    "GO": {
-      "CONDITIONAL GO": 34
-    },
-    "CONDITIONAL GO": {
-      "CONDITIONAL GO": 33
-    },
-    "NO-GO": {
-      "CONDITIONAL GO": 33
-    }
+  "macro_average": {
+    "precision": 0.9045318045318046,
+    "recall": 0.9001782531194297,
+    "f1_score": 0.9006238648029692
   },
-  "brier_score": 0.4384,
-  "ece": 0.464,
-  "calibration_cases": 100,
-  "ece_bins": 10,
+  "weighted_average": {
+    "precision": 0.9045773955773956,
+    "recall": 0.9,
+    "f1_score": 0.9005728500355366
+  },
+  "brier_score": 0.060569403622855095,
+  "expected_calibration_error": 0.15314757176276123,
   "calibration_bin_details": [
     {
-      "range": "0.0-0.1",
-      "count": 0,
-      "average_confidence": null,
-      "accuracy": null
-    },
-    {
-      "range": "0.1-0.2",
-      "count": 0,
-      "average_confidence": null,
-      "accuracy": null
-    },
-    {
-      "range": "0.2-0.3",
-      "count": 0,
-      "average_confidence": null,
-      "accuracy": null
-    },
-    {
-      "range": "0.3-0.4",
-      "count": 0,
-      "average_confidence": null,
-      "accuracy": null
-    },
-    {
-      "range": "0.4-0.5",
-      "count": 0,
-      "average_confidence": null,
-      "accuracy": null
-    },
-    {
-      "range": "0.5-0.6",
-      "count": 0,
-      "average_confidence": null,
-      "accuracy": null
-    },
-    {
-      "range": "0.6-0.7",
+      "lower": 0.5,
+      "upper": 0.6,
       "count": 1,
-      "average_confidence": 0.6,
+      "average_confidence": 0.5608114806596546,
       "accuracy": 0.0
     },
     {
-      "range": "0.7-0.8",
+      "lower": 0.6,
+      "upper": 0.7,
+      "count": 3,
+      "average_confidence": 0.6321377490713626,
+      "accuracy": 0.0
+    },
+    {
+      "lower": 0.7,
+      "upper": 0.8,
       "count": 6,
-      "average_confidence": 0.7083,
-      "accuracy": 0.5
+      "average_confidence": 0.7690166563943875,
+      "accuracy": 0.0
     },
     {
-      "range": "0.8-0.9",
-      "count": 93,
-      "average_confidence": 0.8016,
-      "accuracy": 0.3226
+      "lower": 0.8,
+      "upper": 0.9,
+      "count": 39,
+      "average_confidence": 0.8564421063599877,
+      "accuracy": 1.0
     },
     {
-      "range": "0.9-1.0",
-      "count": 0,
-      "average_confidence": null,
-      "accuracy": null
+      "lower": 0.9,
+      "upper": 1.0,
+      "count": 51,
+      "average_confidence": 0.9481436341553808,
+      "accuracy": 1.0
     }
   ]
 }
